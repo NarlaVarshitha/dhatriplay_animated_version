@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Photo coming soon">
+  <rect width="800" height="600" fill="#E8F2FF"/>
+  <rect x="24" y="24" width="752" height="552" rx="16" fill="none" stroke="#2F6F9F" stroke-opacity=".35" stroke-width="3" stroke-dasharray="14 12"/>
+  <g transform="translate(400 262)" fill="none" stroke="#183B56" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-80" y="-56" width="160" height="112" rx="14"/>
+    <circle cx="0" cy="0" r="30"/>
+    <path d="M-34 -56l12 -18h44l12 18"/>
+  </g>
+  <circle cx="470" cy="226" r="7" fill="#F28C28"/>
+  <text x="400" y="386" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#183B56">Photo coming soon</text>
+  <text x="400" y="428" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#4F6071">Dhatri Play</text>
+</svg>

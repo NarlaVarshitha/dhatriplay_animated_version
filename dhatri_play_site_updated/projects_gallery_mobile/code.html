@@ -1,0 +1,295 @@
+﻿<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects Gallery — Dhatri Play (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#183B56',
+        'secondary-blue': '#2F6F9F',
+        'orange-accent': '#F28C28',
+        'yellow-highlight': '#FFD166',
+        'background': '#F5F7FA',
+        'white': '#FFFFFF',
+        'text': '#263746',
+        'primary': '#183B56',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0D334E',
+        'primary-tint': '#E8F2FF',
+        'on-primary-tint': '#183B56',
+        'secondary': '#2F6F9F',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#1F6392',
+        'secondary-tint': '#E7F2FF',
+        'on-secondary-tint': '#003352',
+        'on-orange-accent': '#183B56',
+        'orange-tint': '#FFEDE3',
+        'on-orange-tint': '#4D2600',
+        'on-yellow-highlight': '#183B56',
+        'yellow-tint': '#FFEFD3',
+        'on-yellow-tint': '#3F2E00',
+        'surface': '#FFFFFF',
+        'on-surface': '#263746',
+        'surface-subtle': '#F5F7FA',
+        'on-surface-subtle': '#263746',
+        'surface-container': '#EFF1F4',
+        'on-surface-container': '#263746',
+        'surface-container-high': '#E0E3E6',
+        'text-muted': '#4F6071',
+        'outline': '#8193A4',
+        'outline-variant': '#D2E4F8',
+        'border-subtle': '#E0E3E6',
+        'success': '#1B6E4B',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-md': '64px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Mobile Header -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-border-subtle">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="../homepage_mobile/code.html" aria-label="Dhatri Play home" class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded">
+          <img src="../assets/dhatri-play-logo.png" alt="Dhatri Play" class="h-14 w-auto object-contain">
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="https://wa.me/917995949717?text=Hello%20Dhatri%20Play%2C%20I%20would%20like%20to%20request%20a%20quote." class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-orange-accent text-on-orange-accent font-label text-label-md">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">chat</span>
+            <span>Quote</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded border border-border-subtle bg-surface text-primary">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="hidden border-t border-border-subtle bg-surface px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="../homepage_mobile/code.html" class="py-gutter-xs font-label text-label-lg text-text-muted">Home</a>
+        <a href="../products_catalogue_mobile/code.html" class="py-gutter-xs font-label text-label-lg text-text-muted">Products Catalogue</a>
+        <a href="../spaces_schools_educational_institutions_mobile/code.html" class="py-gutter-xs font-label text-label-lg text-text-muted">Spaces</a>
+        <a href="../create_space_desktop/code.html" class="py-gutter-xs font-label text-label-lg text-secondary inline-flex items-center gap-1.5"><span>Create Your Space</span><span class="px-1.5 py-0.5 rounded bg-yellow-highlight text-primary text-[10px] font-bold leading-none">3D</span></a>
+        <a href="../projects_gallery_mobile/code.html" class="py-gutter-xs font-label text-label-lg text-primary">Projects Gallery</a>
+        <a href="../trusted_by_mobile/code.html" class="py-gutter-xs font-label text-label-lg text-text-muted">Trusted By</a>
+        <a href="../about_contact_mobile/code.html" class="py-gutter-xs font-label text-label-lg text-text-muted">About &amp; Contact</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <section class="bg-surface border-b border-border-subtle px-gutter-md py-section-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-secondary uppercase">Completed Installations</span>
+          <h1 class="font-display text-display-md-mobile text-primary">Projects Gallery</h1>
+          <p class="font-body text-body-sm text-text-muted">Filter installations by environment.</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true" class="gallery-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md">All</button>
+          <button type="button" data-filter="schools" aria-pressed="false" class="gallery-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface border border-border-subtle text-on-surface font-label text-label-md">Schools</button>
+          <button type="button" data-filter="apartments" aria-pressed="false" class="gallery-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface border border-border-subtle text-on-surface font-label text-label-md">Apartments</button>
+          <button type="button" data-filter="residential" aria-pressed="false" class="gallery-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface border border-border-subtle text-on-surface font-label text-label-md">Residential</button>
+          <button type="button" data-filter="corporate" aria-pressed="false" class="gallery-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface border border-border-subtle text-on-surface font-label text-label-md">Corporate</button>
+        </div>
+      </section>
+
+      <section class="px-gutter-md py-section-sm bg-surface-subtle">
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <article data-category="schools" class="gallery-card bg-surface rounded-lg border border-border-subtle overflow-hidden">
+            <img src="../assets/products/dp-maps-26.jpg" alt="Primary Courtyard Multi-Play Zone" class="w-full aspect-[16/10] object-contain bg-white">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-secondary uppercase">Schools • [City Placeholder]</span>
+              <h2 class="font-headline text-title-lg text-primary">Primary Courtyard Multi-Play Zone</h2>
+              <p class="font-body text-body-sm text-text-muted">Dual-tower shaded play structure with EPDM flooring.</p>
+            </div>
+          </article>
+
+          <article data-category="apartments" class="gallery-card bg-surface rounded-lg border border-border-subtle overflow-hidden">
+            <img src="../assets/products/dp-maps-22.jpg" alt="Central Lawn Play &amp; Fitness Park" class="w-full aspect-[16/10] object-contain bg-white">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-secondary uppercase">Apartment Communities • [City Placeholder]</span>
+              <h2 class="font-headline text-title-lg text-primary">Central Lawn Play &amp; Fitness Park</h2>
+              <p class="font-body text-body-sm text-text-muted">Toddler swings, rope climber, and 6-station outdoor gym.</p>
+            </div>
+          </article>
+
+          <article data-category="residential" class="gallery-card bg-surface rounded-lg border border-border-subtle overflow-hidden">
+            <img src="../assets/products/dp-maps-01.jpg" alt="Township Pocket Park" class="w-full aspect-[16/10] object-contain bg-white">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-secondary uppercase">Residential Spaces • [City Placeholder]</span>
+              <h2 class="font-headline text-title-lg text-primary">Township Pocket Park &amp; Swings</h2>
+              <p class="font-body text-body-sm text-text-muted">Two-bay arch swings and inclusive merry-go-round.</p>
+            </div>
+          </article>
+
+          <article data-category="corporate" class="gallery-card bg-surface rounded-lg border border-border-subtle overflow-hidden">
+            <img src="../assets/products/dp-maps-03.jpg" alt="Tech Park Wellness &amp; Creche Zone" class="w-full aspect-[16/10] object-contain bg-white">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-secondary uppercase">Corporate Campuses • [City Placeholder]</span>
+              <h2 class="font-headline text-title-lg text-primary">Tech Park Wellness &amp; Creche Zone</h2>
+              <p class="font-body text-body-sm text-text-muted">Outdoor cardio trail and enclosed daycare play area.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Mobile Footer -->
+    <footer class="bg-primary text-on-primary px-gutter-md py-section-sm flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-headline text-title-lg text-on-primary">Dhatri Play</span>
+        <p class="font-body text-body-sm text-outline-variant">Flat No. 110, Arjun Block, Krushi Defence Colony, Patancheru, Sangareddy 502319-Telangana</p>
+        <p class="font-body text-body-sm text-outline-variant">Phone: +91-7995949717 / +91-7995219621 / +91-7095738364</p>
+        <p class="font-body text-body-sm text-outline-variant">Email: dhatri.salesdept@gmail.com</p>
+              <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+          <a href="https://www.facebook.com/people/Dhatri-Play/pfbid02p1YzHRt34U1NeQc9scBuNXVR8SiVgWv2mWrN16z2akhGi17rVkDS5wzN21H3Nbbgl/" target="_blank" rel="noopener noreferrer" aria-label="Dhatri Play on Facebook" class="w-9 h-9 rounded bg-primary-hover text-on-primary flex items-center justify-center hover:bg-orange-accent transition-colors duration-state-change">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path></svg>
+          </a>
+          <a href="https://x.com/DhatriPlay" target="_blank" rel="noopener noreferrer" aria-label="Dhatri Play on X" class="w-9 h-9 rounded bg-primary-hover text-on-primary flex items-center justify-center hover:bg-orange-accent transition-colors duration-state-change">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+          </a>
+          <a href="https://www.instagram.com/dha_triplay123/" target="_blank" rel="noopener noreferrer" aria-label="Dhatri Play on Instagram" class="w-9 h-9 rounded bg-primary-hover text-on-primary flex items-center justify-center hover:bg-orange-accent transition-colors duration-state-change">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+          </a>
+        </div>
+      </div>
+      <div class="pt-gutter-md border-t border-primary-hover flex flex-col gap-gutter-xs text-body-sm text-outline-variant">
+        <span>© 2026 Dhatri Play.</span>
+        <span>Established 2018 • Pan-India Supply</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', drawer.classList.contains('hidden') ? 'false' : 'true');
+        });
+      }
+
+      var chips = document.querySelectorAll('.gallery-chip');
+      var cards = document.querySelectorAll('.gallery-card');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var filter = chip.getAttribute('data-filter');
+          chips.forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('bg-primary', 'text-on-primary');
+            c.classList.add('bg-surface', 'text-on-surface', 'border', 'border-border-subtle');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.add('bg-primary', 'text-on-primary');
+          chip.classList.remove('bg-surface', 'text-on-surface', 'border', 'border-border-subtle');
+
+          cards.forEach(function (card) {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+<script>
+/* Dhatri Play navigation layer */
+(function(){
+  var p=location.pathname,m=p.match(/([a-z_]+)_(desktop|mobile)\/code\.html$/);
+  if(m){
+    var isMobile=window.innerWidth<768,isDesktop=window.innerWidth>=1024;
+    var go=null;
+    if(m[2]==='desktop'&&isMobile)go='mobile';
+    if(m[2]==='mobile'&&isDesktop)go='desktop';
+    if(go&&!sessionStorage.getItem('dp-noredirect')){
+      location.replace(p.replace(m[1]+'_'+m[2]+'/',m[1]+'_'+go+'/')+location.search+location.hash);return;
+    }
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var c=new URLSearchParams(location.search).get('category');
+    if(c){var chip=document.querySelector('.filter-chip[data-filter="'+c+'"]');if(chip)chip.click();}
+  });
+})();
+</script>
+</body></html>

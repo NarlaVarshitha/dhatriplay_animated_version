@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Your Own Space (3D Planner) — Dhatri Play</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#183B56',
+        'secondary-blue': '#2F6F9F',
+        'orange-accent': '#F28C28',
+        'yellow-highlight': '#FFD166',
+        'mint-accent': '#2EC4B6',
+        'coral-accent': '#E76F51',
+        'background': '#EEF3F8',
+        'white': '#FFFFFF',
+        'text': '#1F3242',
+        'primary': '#183B56',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0D334E',
+        'primary-tint': '#E8F2FF',
+        'on-primary-tint': '#183B56',
+        'secondary': '#2F6F9F',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#1F6392',
+        'secondary-tint': '#E7F2FF',
+        'on-secondary-tint': '#003352',
+        'on-orange-accent': '#183B56',
+        'orange-tint': '#FFEDE3',
+        'on-orange-tint': '#4D2600',
+        'on-yellow-highlight': '#183B56',
+        'yellow-tint': '#FFF4D8',
+        'on-yellow-tint': '#4A3200',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F3242',
+        'surface-subtle': '#F4F7FA',
+        'surface-container': '#EBF0F5',
+        'text-muted': '#526577',
+        'outline': '#8193A4',
+        'outline-variant': '#D2E4F8',
+        'border-subtle': '#DCE4EC',
+        'success': '#1B6E4B',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'xl': '24px', 'full': '9999px' },
+      fontFamily: { 'display': ['"Manrope"', 'sans-serif'], 'headline': ['"Manrope"', 'sans-serif'], 'title': ['"Inter"', 'sans-serif'], 'body': ['"Inter"', 'sans-serif'], 'label': ['"Inter"', 'sans-serif'] },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/space-planner.css">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="dp-studio-locked dp-studio-bg text-on-surface font-body antialiased">
+
+  <!-- =========================================================
+       CINEMATIC 3D BLUEPRINT-TO-PLAYGROUND INTRO ANIMATION
+       ========================================================= -->
+  <div id="dp-intro-overlay" role="dialog" aria-label="Dhatri Play 3D Space Planner Intro">
+    <div class="dp-intro-grid"></div>
+    <div class="dp-intro-scanline"></div>
+    <div class="dp-intro-orb dp-intro-orb-1"></div>
+    <div class="dp-intro-orb dp-intro-orb-2"></div>
+    <div class="dp-intro-orb dp-intro-orb-3"></div>
+
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left: Animated Kinetic Typography -->
+      <div class="lg:col-span-6 flex flex-col items-start gap-4">
+        <div class="dp-intro-step-text dp-intro-t1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/25 text-yellow-highlight font-label text-xs tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-mint-accent dp-pulse-dot"></span>
+          <span>DHATRI PLAY • INTERACTIVE 3D STUDIO</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl xl:text-[56px] font-extrabold leading-[1.08] tracking-tight">
+          <span class="dp-intro-step-text dp-intro-t1 block text-white">Give us your</span>
+          <span class="dp-intro-step-text dp-intro-t2 block dp-gradient-text">requirements.</span>
+          <span class="dp-intro-step-text dp-intro-t3 block dp-gradient-text-cool text-3xl sm:text-4xl font-bold mt-2">
+            We’ll design the rest in 3D.
+          </span>
+        </h1>
+
+        <p class="dp-intro-step-text dp-intro-t4 font-body text-sm sm:text-base text-sky-100/85 max-w-md leading-relaxed">
+          From blueprint dimensions to a vibrant, safety-checked playground — customize 83 real Dhatri Play products live and request your tailored B2B quote in one click.
+        </p>
+
+        <!-- Animated Workflow Phase Chips -->
+        <div class="dp-intro-step-text dp-intro-t4 flex flex-wrap items-center gap-2 pt-1">
+          <span id="intro-chip-1" class="dp-intro-chip is-lit inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/20 bg-white/5 text-[11px] font-label text-white/90">
+            <span class="material-symbols-outlined" style="font-size:14px">straighten</span>01. Blueprint
+          </span>
+          <span id="intro-chip-2" class="dp-intro-chip inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/20 bg-white/5 text-[11px] font-label text-white/90">
+            <span class="material-symbols-outlined" style="font-size:14px">view_in_ar</span>02. 3D Build
+          </span>
+          <span id="intro-chip-3" class="dp-intro-chip inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/20 bg-white/5 text-[11px] font-label text-white/90">
+            <span class="material-symbols-outlined" style="font-size:14px">verified_user</span>03. Safety Check
+          </span>
+        </div>
+
+        <div class="dp-intro-step-text dp-intro-t5 flex flex-wrap items-center gap-3 pt-2">
+          <button id="intro-start-btn" type="button" class="dp-btn-sheen dp-quote-btn-hero inline-flex items-center gap-2 px-6 py-3 rounded-xl font-label text-sm sm:text-base font-bold">
+            <span>Enter 3D Studio</span>
+            <span class="material-symbols-outlined" style="font-size:20px">arrow_forward</span>
+          </button>
+          <button id="intro-skip-btn" type="button" class="px-4 py-3 rounded-xl border border-white/25 text-white/90 font-label text-sm hover:bg-white/10 transition-colors">
+            Skip Intro
+          </button>
+        </div>
+
+        <!-- Glowing progress bar -->
+        <div class="w-full max-w-xs h-1.5 rounded-full bg-white/15 overflow-hidden mt-1">
+          <div class="dp-intro-progress-fill h-full bg-gradient-to-r from-sky-300 via-yellow-highlight to-orange-accent"></div>
+        </div>
+      </div>
+
+      <!-- Right: Floating 3D Blueprint-to-Playground Stage -->
+      <div class="lg:col-span-6 dp-intro-stage-wrap flex items-center justify-center">
+        <div class="dp-intro-stage-card rounded-3xl p-4 sm:p-6 w-full max-w-[520px] backdrop-blur-sm">
+          <svg viewBox="0 0 540 390" class="w-full drop-shadow-2xl" aria-hidden="true">
+            <defs>
+              <linearGradient id="turfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2EC4B6"/>
+                <stop offset="55%" stop-color="#2A9D8F"/>
+                <stop offset="100%" stop-color="#1B6E4B"/>
+              </linearGradient>
+              <linearGradient id="roofGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFD166"/>
+                <stop offset="55%" stop-color="#F28C28"/>
+                <stop offset="100%" stop-color="#D9534F"/>
+              </linearGradient>
+              <linearGradient id="slideGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#2F6F9F"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Glowing blueprint wireframe base -->
+            <polygon points="270,56 502,188 270,320 38,188" fill="#0F2D45" fill-opacity="0.7" stroke="#38BDF8" stroke-width="2" stroke-dasharray="8 6" class="dp-draw-line"/>
+            <!-- Vibrant EPDM safety turf rising inside -->
+            <polygon points="270,76 476,188 270,300 64,188" fill="url(#turfGrad)" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.65" class="dp-draw-line dp-draw-delay"/>
+            <!-- Subtle safety track oval -->
+            <ellipse cx="270" cy="188" rx="145" ry="70" fill="none" stroke="#FFD166" stroke-width="2" stroke-opacity="0.45" stroke-dasharray="6 6"/>
+
+            <!-- Corner architectural bollards -->
+            <g class="dp-iso-pop dp-iso-delay-1">
+              <circle cx="270" cy="76" r="5" fill="#FFD166"/>
+              <circle cx="476" cy="188" r="5" fill="#F28C28"/>
+              <circle cx="270" cy="300" r="5" fill="#FFD166"/>
+              <circle cx="64" cy="188" r="5" fill="#F28C28"/>
+            </g>
+
+            <!-- Dimension lines -->
+            <line x1="60" y1="214" x2="258" y2="328" stroke="#FFD166" stroke-width="2.2" stroke-dasharray="5 5" class="dp-draw-line dp-draw-delay"/>
+            <text x="128" y="294" fill="#FFD166" font-family="Inter, sans-serif" font-size="13" font-weight="700" transform="rotate(30 128 294)">50 ft Length</text>
+            <line x1="480" y1="214" x2="282" y2="328" stroke="#BAE6FD" stroke-width="2.2" stroke-dasharray="5 5" class="dp-draw-line dp-draw-delay"/>
+            <text x="348" y="294" fill="#BAE6FD" font-family="Inter, sans-serif" font-size="13" font-weight="700" transform="rotate(-30 348 294)">35 ft Width</text>
+
+            <!-- Hero Multi-Activity Play Station (Dual Tower) -->
+            <g class="dp-iso-pop dp-iso-delay-2">
+              <ellipse cx="242" cy="176" rx="64" ry="30" fill="#0B2235" fill-opacity="0.32"/>
+              <!-- Back tower -->
+              <rect x="192" y="108" width="9" height="60" rx="3" fill="#E2E8F0"/>
+              <rect x="242" y="108" width="9" height="60" rx="3" fill="#E2E8F0"/>
+              <rect x="187" y="114" width="68" height="16" rx="4" fill="#2F6F9F"/>
+              <polygon points="221,62 174,108 268,108" fill="url(#roofGrad)"/>
+              <polygon points="221,62 221,108 268,108" fill="#183B56" fill-opacity="0.22"/>
+              <!-- Bridge -->
+              <rect x="244" y="122" width="38" height="10" rx="3" fill="#FFD166"/>
+              <!-- Secondary tower -->
+              <rect x="278" y="118" width="8" height="54" rx="3" fill="#E2E8F0"/>
+              <polygon points="282,84 252,118 314,118" fill="url(#slideGrad)"/>
+              <!-- Curving Slide -->
+              <path d="M294 134 C318 148 328 164 344 176 L330 184 C312 170 302 154 282 142 Z" fill="#FFD166"/>
+            </g>
+
+            <!-- Colorful Swing Set -->
+            <g class="dp-iso-pop dp-iso-delay-3">
+              <ellipse cx="384" cy="178" rx="42" ry="20" fill="#0B2235" fill-opacity="0.28"/>
+              <line x1="350" y1="184" x2="366" y2="116" stroke="#F1F5F9" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="420" y1="184" x2="404" y2="116" stroke="#F1F5F9" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="360" y1="116" x2="410" y2="116" stroke="#F28C28" stroke-width="7.5" stroke-linecap="round"/>
+              <line x1="376" y1="119" x2="376" y2="160" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="395" y1="119" x2="395" y2="160" stroke="#FFFFFF" stroke-width="2"/>
+              <rect x="369" y="159" width="14" height="5.5" rx="2.5" fill="#FFD166"/>
+              <rect x="388" y="159" width="14" height="5.5" rx="2.5" fill="#2EC4B6"/>
+            </g>
+
+            <!-- Merry Go Round -->
+            <g class="dp-iso-pop dp-iso-delay-4">
+              <ellipse cx="152" cy="214" rx="38" ry="18" fill="#0B2235" fill-opacity="0.28"/>
+              <ellipse cx="152" cy="206" rx="32" ry="14" fill="#E76F51"/>
+              <ellipse cx="152" cy="199" rx="27" ry="12" fill="#FFD166"/>
+              <line x1="152" y1="199" x2="152" y2="164" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="152" cy="172" rx="21" ry="8" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+              <circle cx="152" cy="164" r="5" fill="#38BDF8"/>
+            </g>
+
+            <!-- Geodesic Dome Climber -->
+            <g class="dp-iso-pop dp-iso-delay-5">
+              <ellipse cx="282" cy="240" rx="36" ry="17" fill="#0B2235" fill-opacity="0.24"/>
+              <path d="M250 236 A32 32 0 0 1 314 236 Z" fill="#2F6F9F" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="3"/>
+              <path d="M260 236 A22 32 0 0 1 304 236" fill="none" stroke="#FFD166" stroke-width="2.5"/>
+              <line x1="256" y1="220" x2="308" y2="220" stroke="#F28C28" stroke-width="2.5"/>
+              <circle cx="282" cy="204" r="4" fill="#FFD166"/>
+            </g>
+
+            <!-- Floating Spec Pills -->
+            <g class="dp-iso-pop dp-iso-delay-6">
+              <rect x="330" y="54" width="166" height="36" rx="18" fill="#FFFFFF"/>
+              <circle cx="352" cy="72" r="7" fill="#1B6E4B"/>
+              <text x="366" y="77" fill="#183B56" font-family="Inter, sans-serif" font-size="12" font-weight="700">Safety Zone Verified</text>
+            </g>
+            <g class="dp-iso-pop dp-iso-delay-7">
+              <rect x="44" y="84" width="138" height="34" rx="17" fill="#F28C28"/>
+              <text x="113" y="106" text-anchor="middle" fill="#183B56" font-family="Inter, sans-serif" font-size="12" font-weight="800">83 Real Products</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FIXED DESKTOP STUDIO APP SHELL (100dvh, NO PAGE SCROLL)
+       ========================================================= -->
+  <div class="dp-app-shell min-h-screen">
+    <!-- Subtle vibrant top accent line -->
+    <div class="h-1 w-full dp-accent-bar shrink-0"></div>
+
+    <!-- Compact Branded Studio Header (NO duplicate quote buttons!) -->
+    <header class="shrink-0 bg-surface/95 border-b border-border-subtle z-40">
+      <div class="max-w-[1600px] mx-auto px-4 h-[60px] flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../homepage_desktop/code.html" aria-label="Dhatri Play home" class="flex items-center shrink-0">
+            <img src="../assets/dhatri-play-logo.png" alt="Dhatri Play" class="h-[46px] w-auto object-contain">
+          </a>
+          <div class="hidden sm:block h-7 w-px bg-border-subtle"></div>
+          <div class="hidden sm:flex flex-col min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="font-display text-[15px] font-extrabold text-primary leading-tight truncate">Create Your Own Space</h1>
+              <span id="render-mode-badge" class="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#2F6F9F] to-[#2EC4B6] text-white text-[10px] font-bold tracking-wide shrink-0">3D STUDIO</span>
+            </div>
+            <span class="text-[11px] text-text-muted leading-tight truncate">Fixed 3D Playground • 83 Real Dhatri Play Products</span>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-5">
+          <a href="../homepage_desktop/code.html" class="font-label text-xs text-text-muted hover:text-primary transition-colors">Home</a>
+          <a href="../products_catalogue_desktop/code.html" class="font-label text-xs text-text-muted hover:text-primary transition-colors">Products</a>
+          <a href="../spaces_schools_educational_institutions_desktop/code.html" class="font-label text-xs text-text-muted hover:text-primary transition-colors">Spaces</a>
+          <a href="../create_space_desktop/code.html" class="font-label text-xs text-primary border-b-2 border-orange-accent pb-0.5 font-bold">Create Your Space</a>
+          <a href="../projects_gallery_desktop/code.html" class="font-label text-xs text-text-muted hover:text-primary transition-colors">Projects</a>
+          <a href="../about_contact_desktop/code.html" class="font-label text-xs text-text-muted hover:text-primary transition-colors">About &amp; Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-replay-intro" type="button" title="Replay 3D intro animation" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-border-subtle bg-surface hover:bg-primary-tint text-primary text-xs font-label transition-colors">
+            <span class="material-symbols-outlined text-orange-accent" style="font-size:16px">play_circle</span>
+            <span class="hidden sm:inline">Replay Intro</span>
+          </button>
+          <a href="../homepage_desktop/code.html" class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-border-subtle bg-surface hover:bg-surface-container text-text-muted hover:text-primary text-xs font-label transition-colors">
+            <span class="material-symbols-outlined" style="font-size:15px">arrow_back</span>
+            <span>Exit</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-border-subtle text-primary">
+            <span class="material-symbols-outlined" style="font-size:20px">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile drawer -->
+      <nav id="mobile-nav-drawer" class="hidden xl:hidden border-t border-border-subtle bg-surface px-4 py-2.5 flex flex-wrap gap-x-4 gap-y-2">
+        <a href="../homepage_mobile/code.html" class="text-xs font-label text-text-muted hover:text-primary">Home</a>
+        <a href="../products_catalogue_mobile/code.html" class="text-xs font-label text-text-muted hover:text-primary">Products</a>
+        <a href="../projects_gallery_mobile/code.html" class="text-xs font-label text-text-muted hover:text-primary">Projects</a>
+        <a href="../trusted_by_mobile/code.html" class="text-xs font-label text-text-muted hover:text-primary">Trusted By</a>
+        <a href="../about_contact_mobile/code.html" class="text-xs font-label text-text-muted hover:text-primary">About &amp; Contact</a>
+      </nav>
+    </header>
+
+    <!-- =========================================================
+         3-COLUMN FIXED COCKPIT WORKSPACE
+         Left: Requirements & Layouts | Center: FIXED 3D Stage | Right: Independent Scrollable Catalogue
+         ========================================================= -->
+    <main class="dp-cockpit-main max-w-[1600px] w-full mx-auto p-3 lg:p-3.5">
+      <div class="dp-cockpit-grid grid grid-cols-1 lg:grid-cols-[295px_minmax(0,1fr)_315px] xl:grid-cols-[315px_minmax(0,1fr)_340px] gap-3.5">
+
+        <!-- ================= LEFT PANEL: REQUIREMENTS & SUGGESTED LAYOUTS ================= -->
+        <aside class="dp-card dp-panel-fixed rounded-2xl overflow-hidden order-2 lg:order-1">
+          <!-- Left panel tab header -->
+          <div class="p-2.5 bg-gradient-to-r from-[#183B56] to-[#24557B] shrink-0">
+            <div class="grid grid-cols-2 gap-1.5 bg-white/10 p-1 rounded-xl">
+              <button id="left-tab-filters" type="button" class="dp-left-tab is-active py-1.5 px-2 rounded-lg text-xs font-label flex items-center justify-center gap-1.5">
+                <span class="material-symbols-outlined" style="font-size:15px">tune</span>
+                <span>1. Filters</span>
+              </button>
+              <button id="left-tab-layouts" type="button" class="dp-left-tab py-1.5 px-2 rounded-lg text-xs font-label text-white/85 hover:text-white flex items-center justify-center gap-1.5">
+                <span class="material-symbols-outlined" style="font-size:15px">grid_view</span>
+                <span>2. Layouts (3)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Left Panel Content: Filters -->
+          <div id="left-panel-filters" class="dp-panel-scroll dp-scroll p-3.5 flex flex-col gap-3.5">
+            <!-- Unit toggle + quick summary -->
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-secondary">Space Requirements</span>
+              <div class="inline-flex p-0.5 rounded-lg bg-surface-container border border-border-subtle">
+                <button type="button" data-unit-btn="ft" class="px-2 py-0.5 rounded text-[11px] font-label bg-primary text-on-primary">ft</button>
+                <button type="button" data-unit-btn="m" class="px-2 py-0.5 rounded text-[11px] font-label text-text-muted">m</button>
+              </div>
+            </div>
+
+            <!-- Space Type (8 real Dhatri Play categories) -->
+            <div>
+              <label class="block text-xs font-label text-primary mb-1.5">Space Type</label>
+              <div id="space-type-grid" class="grid grid-cols-2 gap-1.5"></div>
+            </div>
+
+            <!-- Site Dimensions -->
+            <div class="p-3 rounded-xl bg-gradient-to-br from-[#F4F8FC] to-[#EBF3FA] border border-[#CFE0EE] flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-label text-primary">Dimensions</label>
+                <span id="dim-area-readout" class="px-2 py-0.5 rounded-full bg-primary text-white text-[10px] font-label tabular-nums">1,750 sq.ft</span>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-[11px] mb-1">
+                  <span class="text-text-muted font-medium">Length</span>
+                  <div class="flex items-center gap-1">
+                    <input id="dim-length-num" type="number" step="1" class="w-14 px-1.5 py-0.5 rounded border border-border-subtle text-right text-[11px] font-label text-primary bg-white">
+                    <span class="unit-label text-[11px] text-text-muted">ft</span>
+                  </div>
+                </div>
+                <input id="dim-length-range" type="range" min="16" max="120" value="50" class="dp-slider">
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-[11px] mb-1">
+                  <span class="text-text-muted font-medium">Width</span>
+                  <div class="flex items-center gap-1">
+                    <input id="dim-width-num" type="number" step="1" class="w-14 px-1.5 py-0.5 rounded border border-border-subtle text-right text-[11px] font-label text-primary bg-white">
+                    <span class="unit-label text-[11px] text-text-muted">ft</span>
+                  </div>
+                </div>
+                <input id="dim-width-range" type="range" min="14" max="100" value="35" class="dp-slider">
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                <span class="text-[10px] text-text-muted mr-0.5">Quick:</span>
+                <button type="button" data-quick-size="25x20" class="px-1.5 py-0.5 rounded bg-white border border-border-subtle text-[10px] font-label text-primary hover:border-secondary">25×20</button>
+                <button type="button" data-quick-size="40x30" class="px-1.5 py-0.5 rounded bg-white border border-border-subtle text-[10px] font-label text-primary hover:border-secondary">40×30</button>
+                <button type="button" data-quick-size="60x40" class="px-1.5 py-0.5 rounded bg-white border border-border-subtle text-[10px] font-label text-primary hover:border-secondary">60×40</button>
+                <button type="button" data-quick-size="80x50" class="px-1.5 py-0.5 rounded bg-white border border-border-subtle text-[10px] font-label text-primary hover:border-secondary">80×50</button>
+              </div>
+            </div>
+
+            <!-- Age Group -->
+            <div>
+              <label class="block text-xs font-label text-primary mb-1.5">Target Age Group</label>
+              <div id="age-group-wrap" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Ground Surface -->
+            <div>
+              <label class="block text-xs font-label text-primary mb-1.5">Ground Surface</label>
+              <div id="surface-grid" class="grid grid-cols-2 gap-1.5"></div>
+            </div>
+
+            <!-- Layout Style Focus -->
+            <div>
+              <label class="block text-xs font-label text-primary mb-1.5">Play Mix Style</label>
+              <div id="focus-grid" class="grid grid-cols-1 gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Left Panel Content: Suggested 3D Layouts -->
+          <div id="left-panel-layouts" class="hidden dp-panel-scroll dp-scroll p-3.5 flex flex-col gap-3">
+            <div>
+              <h2 class="font-headline text-sm font-bold text-primary">Suggested 3D Layouts</h2>
+              <p id="step2-subtitle" class="text-[11px] text-text-muted mt-0.5"></p>
+            </div>
+            <div id="layouts-list" class="flex flex-col gap-2.5"></div>
+            <button id="btn-start-blank" type="button" class="w-full py-2 rounded-lg border border-dashed border-secondary text-secondary text-xs font-label hover:bg-primary-tint transition-colors">
+              + Start From Blank Space
+            </button>
+          </div>
+
+          <!-- Sticky Bottom Generate CTA inside Left Panel -->
+          <div class="p-3 border-t border-border-subtle bg-surface shrink-0">
+            <button id="btn-generate-layouts" type="button" class="dp-btn-sheen w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#183B56] to-[#2F6F9F] text-white font-label text-xs sm:text-sm shadow">
+              <span class="material-symbols-outlined text-yellow-highlight" style="font-size:18px">auto_awesome</span>
+              <span>Suggest 3D Layouts</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- ================= CENTER COLUMN: FIXED 3D PLAYGROUND STAGE ================= -->
+        <section id="center-3d-stage" class="dp-panel-fixed flex flex-col gap-2.5 order-1 lg:order-2 min-w-0">
+
+          <!-- Fixed 3D Viewport Card (expands to fill all remaining viewport height!) -->
+          <div id="viewport-shell-card" class="dp-card rounded-2xl flex-1 min-h-0 flex flex-col overflow-hidden">
+
+            <!-- Accessible 3D Controls Toolbar -->
+            <div class="px-2.5 py-2 border-b border-border-subtle bg-gradient-to-r from-[#FFFFFF] via-[#F7FAFD] to-[#FFFFFF] flex flex-wrap items-center justify-between gap-1.5 shrink-0">
+              <!-- Camera & Manipulation Controls -->
+              <div class="flex flex-wrap items-center gap-1">
+                <button id="cam-orbit-btn" type="button" data-cam="iso" title="3D Orbit View" class="dp-tool-btn is-on inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-label">
+                  <span class="material-symbols-outlined" style="font-size:15px">3d_rotation</span>
+                  <span class="hidden sm:inline">Rotate</span>
+                </button>
+                <button id="cam-pan-btn" type="button" title="Toggle Pan Mode (or Right-drag anytime)" class="dp-tool-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-surface-container text-primary text-[11px] font-label">
+                  <span class="material-symbols-outlined" style="font-size:15px">pan_tool</span>
+                  <span class="hidden sm:inline">Pan</span>
+                </button>
+                <button type="button" data-cam="top" title="Top-Down Blueprint View" class="dp-tool-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-surface-container text-primary text-[11px] font-label">
+                  <span class="material-symbols-outlined" style="font-size:15px">map</span>
+                  <span>Top</span>
+                </button>
+                <button type="button" data-cam="front" title="Front Elevation View" class="dp-tool-btn px-2 py-1 rounded-lg bg-surface-container text-primary text-[11px] font-label hidden xl:inline-flex">Front</button>
+
+                <span class="w-px h-5 bg-border-subtle mx-0.5 hidden sm:inline-block"></span>
+
+                <button id="cam-zoom-in" type="button" title="Zoom In" aria-label="Zoom in" class="dp-tool-btn w-7 h-7 rounded-lg bg-surface-container text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined" style="font-size:16px">zoom_in</span>
+                </button>
+                <button id="cam-zoom-out" type="button" title="Zoom Out" aria-label="Zoom out" class="dp-tool-btn w-7 h-7 rounded-lg bg-surface-container text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined" style="font-size:16px">zoom_out</span>
+                </button>
+                <button id="cam-reset-btn" type="button" title="Reset Camera" aria-label="Reset view" class="dp-tool-btn w-7 h-7 rounded-lg bg-surface-container text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined" style="font-size:16px">center_focus_strong</span>
+                </button>
+                <button id="cam-tour-btn" type="button" title="Auto-Orbit Tour" class="dp-tool-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-surface-container text-primary text-[11px] font-label hidden sm:inline-flex">
+                  <span class="material-symbols-outlined" style="font-size:15px">360</span>
+                </button>
+              </div>
+
+              <!-- Scene Toggles + Fullscreen -->
+              <div class="flex items-center gap-1">
+                <button id="toggle-zones" type="button" title="Safety Zones" class="dp-tool-btn is-on px-2 py-1 rounded-lg text-[11px] font-label">Zones</button>
+                <button id="toggle-grid" type="button" title="Measurement Grid" class="dp-tool-btn is-on px-2 py-1 rounded-lg text-[11px] font-label hidden sm:inline-flex">Grid</button>
+                <button id="toggle-kids" type="button" title="Human-Scale Kids" class="dp-tool-btn px-2 py-1 rounded-lg bg-surface-container text-primary text-[11px] font-label hidden md:inline-flex">Kids</button>
+                <button id="toggle-motion" type="button" title="Animate Equipment" class="dp-tool-btn is-on px-2 py-1 rounded-lg text-[11px] font-label hidden md:inline-flex">Motion</button>
+                <span class="w-px h-5 bg-border-subtle mx-0.5"></span>
+                <button id="btn-fullscreen" type="button" title="Toggle Fullscreen 3D View" class="dp-tool-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary text-white text-[11px] font-label hover:bg-primary-hover">
+                  <span id="fullscreen-icon" class="material-symbols-outlined" style="font-size:15px">fullscreen</span>
+                  <span id="fullscreen-label" class="hidden sm:inline">Fullscreen</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live 3D Canvas Container -->
+            <div class="dp-viewport-wrap flex-1 min-h-[260px] relative">
+              <div id="dp-3d-viewport" class="w-full h-full"></div>
+
+              <!-- Live conflict alert banner -->
+              <div id="viewport-conflict-banner" class="hidden"></div>
+
+              <!-- Hover tooltip -->
+              <div id="dp-3d-tooltip" class="hidden px-2.5 py-1.5 rounded-lg bg-primary text-white text-[11px] font-body shadow-lg whitespace-nowrap"></div>
+
+              <!-- Selected item floating action bar -->
+              <div id="selected-toolbar" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-20 bg-surface/95 border border-orange-accent/50 shadow-xl rounded-xl px-3 py-1.5 flex items-center gap-2.5 max-w-[94%]">
+                <div class="min-w-0 pr-2 border-r border-border-subtle">
+                  <div id="sel-title" class="font-headline text-xs font-bold text-primary truncate max-w-[150px] sm:max-w-[200px]">Item</div>
+                  <div id="sel-dim" class="text-[10px] text-text-muted truncate">Dim</div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button id="sel-rotate" type="button" title="Rotate 90°" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-primary-tint text-primary text-[11px] font-label hover:bg-secondary hover:text-white transition-colors">
+                    <span class="material-symbols-outlined" style="font-size:15px">rotate_right</span>
+                    <span class="hidden sm:inline">Rotate</span>
+                  </button>
+                  <button id="sel-dup" type="button" title="Duplicate unit" class="inline-flex items-center px-2 py-1 rounded-lg bg-primary-tint text-primary text-[11px] font-label hover:bg-secondary hover:text-white transition-colors">
+                    <span class="material-symbols-outlined" style="font-size:15px">content_copy</span>
+                  </button>
+                  <button id="sel-del" type="button" title="Remove unit" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-error/10 text-error text-[11px] font-label hover:bg-error hover:text-white transition-colors">
+                    <span class="material-symbols-outlined" style="font-size:15px">delete</span>
+                    <span class="hidden sm:inline">Remove</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- First-time user compact control hint pill -->
+              <div class="hidden sm:flex items-center gap-1.5 absolute top-2.5 left-2.5 z-10 px-2.5 py-1 rounded-full bg-white/85 border border-white shadow-sm text-[10px] text-primary font-label pointer-events-none">
+                <span class="material-symbols-outlined text-secondary" style="font-size:13px">touch_app</span>
+                <span>Drag: Orbit • Right-drag: Pan • Scroll: Zoom • Drag unit: Move</span>
+              </div>
+            </div>
+
+            <!-- Compact Live Space Utilization + Edit Actions Strip -->
+            <div class="px-3 py-2 border-t border-border-subtle bg-surface flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+              <!-- Utilization meter -->
+              <div class="flex-1 min-w-[180px]">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-label text-primary">Space Used</span>
+                    <span id="util-badge" class="px-2 py-0.5 rounded-full text-[10px] font-label bg-[#E6F4EE] text-success">Comfortable Fit</span>
+                  </div>
+                  <span id="util-pct" class="font-headline text-xs font-extrabold text-primary tabular-nums">0%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                  <div id="util-bar" class="h-full rounded-full bg-success transition-all duration-300" style="width:0%"></div>
+                </div>
+              </div>
+
+              <!-- Quick compact stats -->
+              <div class="hidden sm:flex items-center gap-2 text-center">
+                <div class="px-2.5 py-1 rounded-lg bg-surface-subtle border border-border-subtle">
+                  <span class="block text-[9px] uppercase text-text-muted">Site</span>
+                  <span id="stat-site" class="block text-[11px] font-label text-primary tabular-nums">50×35 ft</span>
+                </div>
+                <div class="px-2.5 py-1 rounded-lg bg-surface-subtle border border-border-subtle">
+                  <span class="block text-[9px] uppercase text-text-muted">Units</span>
+                  <span id="stat-units" class="block text-[11px] font-bold text-primary tabular-nums">0</span>
+                </div>
+                <div class="px-2.5 py-1 rounded-lg bg-surface-subtle border border-border-subtle">
+                  <span class="block text-[9px] uppercase text-text-muted">Types</span>
+                  <span id="stat-types" class="block text-[11px] font-bold text-secondary tabular-nums">0</span>
+                </div>
+                <div class="px-2.5 py-1 rounded-lg bg-surface-subtle border border-border-subtle">
+                  <span class="block text-[9px] uppercase text-text-muted">Kids Cap.</span>
+                  <span id="stat-cap" class="block text-[11px] font-bold text-success tabular-nums">~0</span>
+                </div>
+              </div>
+
+              <!-- Utility buttons -->
+              <div class="flex items-center gap-1 shrink-0">
+                <button id="btn-undo" type="button" title="Undo" disabled class="w-8 h-8 rounded-lg border border-border-subtle flex items-center justify-center text-primary hover:bg-primary-tint disabled:opacity-35">
+                  <span class="material-symbols-outlined" style="font-size:16px">undo</span>
+                </button>
+                <button id="btn-redo" type="button" title="Redo" disabled class="w-8 h-8 rounded-lg border border-border-subtle flex items-center justify-center text-primary hover:bg-primary-tint disabled:opacity-35">
+                  <span class="material-symbols-outlined" style="font-size:16px">redo</span>
+                </button>
+                <button id="btn-auto-arrange" type="button" title="Auto-Arrange cleanly" class="w-8 h-8 rounded-lg border border-secondary text-secondary flex items-center justify-center hover:bg-secondary-tint">
+                  <span class="material-symbols-outlined" style="font-size:16px">auto_fix_high</span>
+                </button>
+                <button id="btn-snapshot" type="button" title="Save 3D PNG Snapshot" class="w-8 h-8 rounded-lg border border-primary text-primary flex items-center justify-center hover:bg-primary-tint">
+                  <span class="material-symbols-outlined" style="font-size:16px">photo_camera</span>
+                </button>
+                <button id="btn-clear-all" type="button" title="Clear all equipment" class="w-8 h-8 rounded-lg border border-border-subtle text-error flex items-center justify-center hover:bg-error/10">
+                  <span class="material-symbols-outlined" style="font-size:16px">layers_clear</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= SINGLE PROMINENT WHATSAPP QUOTE BAR ================= -->
+          <div id="quote-section" class="shrink-0 rounded-2xl bg-gradient-to-r from-[#123047] via-[#183B56] to-[#23567D] text-white p-3.5 shadow-lg border border-white/10 flex flex-col gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="quote-org" type="text" placeholder="Organization / School / Society (optional)" class="w-full rounded-lg bg-white/10 border border-white/20 text-white placeholder-sky-100/65 text-xs px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-highlight">
+              <input id="quote-city" type="text" placeholder="City / Location (optional)" class="w-full rounded-lg bg-white/10 border border-white/20 text-white placeholder-sky-100/65 text-xs px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-highlight">
+              <input id="quote-notes" type="text" placeholder="Extra Notes / Timeline (optional)" class="w-full rounded-lg bg-white/10 border border-white/20 text-white placeholder-sky-100/65 text-xs px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-highlight">
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="min-w-0">
+                <p id="quote-summary-line" class="text-xs font-label text-yellow-highlight truncate">Schools • 50×35 ft • 0 units • 0 types</p>
+                <p class="text-[11px] text-sky-100/75 truncate">Opens WhatsApp (+91-7995949717) with your exact itemised layout &amp; totals.</p>
+              </div>
+              <!-- THE ONLY QUOTATION BUTTON IN THE ENTIRE PLANNER -->
+              <a id="wa-quote-cta" href="https://wa.me/917995949717" target="_blank" rel="noopener noreferrer" class="dp-btn-sheen dp-quote-btn-hero shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-label text-sm font-extrabold">
+                <span class="material-symbols-outlined" style="font-size:20px">chat</span>
+                <span>Request a Quote for This Layout</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= RIGHT PANEL: INDEPENDENTLY SCROLLABLE PRODUCT CATALOGUE ================= -->
+        <aside class="dp-card dp-panel-fixed rounded-2xl overflow-hidden order-3">
+          <!-- Fixed Top Header + Search + Category Tabs -->
+          <div class="p-3 border-b border-border-subtle bg-gradient-to-b from-[#FFFFFF] to-[#F7FAFD] flex flex-col gap-2.5 shrink-0">
+            <div class="flex items-center justify-between gap-2">
+              <div class="grid grid-cols-2 gap-1 bg-surface-container p-0.5 rounded-lg flex-1">
+                <button id="right-tab-catalog" type="button" class="py-1.5 rounded-md bg-primary text-white text-[11px] font-label transition-colors">
+                  Catalogue (83)
+                </button>
+                <button id="right-tab-inlayout" type="button" class="py-1.5 rounded-md text-text-muted hover:text-primary text-[11px] font-label transition-colors">
+                  In Layout (<span id="inlayout-count-badge">0</span>)
+                </button>
+              </div>
+            </div>
+
+            <div id="catalog-filter-controls" class="flex flex-col gap-2">
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline" style="font-size:17px">search</span>
+                <input id="prod-search" type="search" placeholder="Search swings, slide, climber, duck..." class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-border-subtle text-xs bg-white focus:border-secondary focus:ring-1 focus:ring-secondary">
+              </div>
+              <div id="prod-cat-tabs" class="flex items-center gap-1 overflow-x-auto pb-0.5 dp-scroll"></div>
+              <div class="flex items-center justify-between text-[10px] text-text-muted">
+                <span id="prod-result-count">83 existing products</span>
+                <span>* Approx. footprints</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ONLY THIS PRODUCT LIST SCROLLS INDEPENDENTLY -->
+          <div id="prod-catalog-list" class="dp-panel-scroll dp-scroll p-2.5 flex flex-col gap-2 bg-surface-subtle max-h-[520px] lg:max-h-none"></div>
+
+          <!-- In-Layout Selected Products View (toggled via tab above) -->
+          <div id="active-items-wrap" class="hidden dp-panel-scroll dp-scroll p-2.5 flex flex-col gap-2 bg-surface-subtle max-h-[520px] lg:max-h-none">
+            <div id="active-items-list" class="flex flex-col gap-2"></div>
+          </div>
+
+          <!-- Compact footer note inside Right Panel -->
+          <div class="px-3 py-2 border-t border-border-subtle bg-surface shrink-0 text-[10px] text-text-muted flex items-center justify-between">
+            <span>Final CAD sizes confirmed by engineers</span>
+            <span class="text-success font-label">● Live Sync</span>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       CONGESTION / OVERFIT WARNING POPUP MODAL
+       ========================================================= -->
+  <div id="congestion-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[110] bg-primary/65 backdrop-blur-[3px] flex items-center justify-center p-4 dp-modal-backdrop">
+    <div class="dp-modal-card bg-surface rounded-2xl border border-border-subtle shadow-2xl max-w-lg w-full overflow-hidden">
+      <div class="px-5 py-4 border-b border-border-subtle flex items-start justify-between gap-3 bg-gradient-to-r from-[#FFF9EE] to-[#FFFFFF]">
+        <div class="flex items-center gap-3">
+          <div id="cong-icon-wrap" class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 bg-yellow-tint text-orange-accent">
+            <span id="cong-icon" class="material-symbols-outlined" style="font-size:24px">warning</span>
+          </div>
+          <div>
+            <span id="cong-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-label uppercase bg-orange-accent text-on-orange-accent">CONGESTION WARNING</span>
+            <h3 id="cong-title" class="font-headline text-lg font-bold text-primary mt-0.5">Space Would Feel Congested</h3>
+          </div>
+        </div>
+        <button id="cong-close-x" type="button" aria-label="Close warning" class="w-8 h-8 rounded-lg border border-border-subtle flex items-center justify-center text-text-muted hover:text-primary">
+          <span class="material-symbols-outlined" style="font-size:18px">close</span>
+        </button>
+      </div>
+
+      <div class="p-5 flex flex-col gap-3.5">
+        <p id="cong-message" class="font-body text-sm text-on-surface leading-relaxed"></p>
+
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-surface-subtle border border-border-subtle">
+          <img id="cong-prod-img" src="../assets/products/dp-maps-01.jpg" alt="" class="w-14 h-14 rounded-lg object-contain bg-white border border-border-subtle">
+          <div>
+            <div id="cong-prod-name" class="font-headline text-sm font-bold text-primary"></div>
+            <div id="cong-prod-dim" class="text-xs text-text-muted"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-2.5 rounded-xl bg-surface-container">
+            <span class="block text-[10px] text-text-muted">Current Space</span>
+            <span id="cong-curr-pct" class="block font-headline text-base font-bold text-primary">0%</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-orange-tint">
+            <span class="block text-[10px] text-on-orange-tint">After Adding</span>
+            <span id="cong-next-pct" class="block font-headline text-base font-bold text-error">0%</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surface-container">
+            <span class="block text-[10px] text-text-muted">Current Plot</span>
+            <span id="cong-site-size" class="block text-xs font-label text-primary mt-1">0×0 ft</span>
+          </div>
+        </div>
+
+        <div id="cong-alt-wrap" class="hidden p-3 rounded-xl bg-[#E6F4EE] border border-success/25 flex items-center justify-between gap-3">
+          <div class="text-xs">
+            <span class="font-label text-success block">Compact Alternative Available</span>
+            <span id="cong-alt-name" class="text-primary font-medium"></span>
+          </div>
+          <button id="cong-alt-btn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-success text-white text-xs font-label hover:opacity-90">
+            Try This
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-1">
+          <button id="cong-expand-btn" type="button" class="w-full py-2.5 rounded-xl bg-primary text-on-primary font-label text-sm hover:bg-primary-hover">
+            Expand Space &amp; Add Product
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="cong-cancel-btn" type="button" class="py-2 rounded-xl border border-border-subtle text-primary font-label text-xs hover:bg-surface-container">
+              Keep Current Layout
+            </button>
+            <button id="cong-anyway-btn" type="button" class="py-2 rounded-xl border border-orange-accent text-on-orange-tint bg-orange-tint font-label text-xs hover:opacity-90">
+              Add Anyway (Tight Fit)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PRODUCT SPECIFICATION QUICK-VIEW MODAL
+       ========================================================= -->
+  <div id="product-spec-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[110] bg-primary/65 backdrop-blur-[3px] flex items-center justify-center p-4 dp-modal-backdrop">
+    <div class="dp-modal-card bg-surface rounded-2xl border border-border-subtle shadow-2xl max-w-2xl w-full overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-border-subtle flex items-center justify-between bg-surface-subtle">
+        <span id="spec-modal-cat" class="font-label text-xs text-secondary uppercase tracking-wider">Category</span>
+        <button id="spec-modal-close" type="button" class="w-8 h-8 rounded-lg border border-border-subtle flex items-center justify-center text-primary hover:bg-surface-container">
+          <span class="material-symbols-outlined" style="font-size:18px">close</span>
+        </button>
+      </div>
+      <div class="p-5 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+        <div class="sm:col-span-5">
+          <img id="spec-modal-img" src="../assets/products/dp-maps-01.jpg" alt="" class="w-full aspect-[4/3] object-contain bg-white rounded-xl border border-border-subtle">
+        </div>
+        <div class="sm:col-span-7 flex flex-col gap-3">
+          <h3 id="spec-modal-title" class="font-headline text-xl font-bold text-primary">Product</h3>
+          <p id="spec-modal-desc" class="font-body text-sm text-text-muted"></p>
+          <div class="border border-border-subtle rounded-xl overflow-hidden text-xs">
+            <div class="flex justify-between px-3 py-2 bg-surface-subtle border-b border-border-subtle"><span class="text-text-muted font-label">Recommended Age</span><span id="spec-modal-age" class="text-primary font-medium"></span></div>
+            <div class="flex justify-between px-3 py-2 border-b border-border-subtle"><span class="text-text-muted font-label">Approx. Footprint</span><span id="spec-modal-footprint" class="text-primary font-medium"></span></div>
+            <div class="flex justify-between px-3 py-2 bg-surface-subtle border-b border-border-subtle"><span class="text-text-muted font-label">With Safety Zone</span><span id="spec-modal-safe" class="text-primary font-medium"></span></div>
+            <div class="flex justify-between px-3 py-2"><span class="text-text-muted font-label">Est. Play Capacity</span><span id="spec-modal-cap" class="text-primary font-medium"></span></div>
+          </div>
+          <button id="spec-modal-add-btn" type="button" class="dp-btn-sheen w-full py-2.5 rounded-xl bg-orange-accent text-on-orange-accent font-label text-sm hover:opacity-95">
+            + Add This Product to Layout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="dp-toast-container"></div>
+
+  <!-- Three.js Classic CDN + graceful 2D Blueprint fallback -->
+  <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="../assets/space-planner-data.js"></script>
+  <script src="../assets/space-planner-3d.js"></script>
+  <script src="../assets/space-planner-app.js"></script>
+</body>
+</html>
